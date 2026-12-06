@@ -1,0 +1,7662 @@
+{
+ "1": {
+  "particoes": {
+   "idade": {
+    "range": [
+     21.0,
+     80.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      21.0,
+      21.0,
+      30.0,
+      45.0
+     ],
+     "media": [
+      "tri",
+      30.0,
+      45.0,
+      65.0
+     ],
+     "alta": [
+      "trap",
+      45.0,
+      65.0,
+      80.0,
+      80.0
+     ]
+    }
+   },
+   "glicose": {
+    "range": [
+     2.77,
+     29.15
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      2.77,
+      2.77,
+      5.35,
+      6.96
+     ],
+     "media": [
+      "tri",
+      5.35,
+      6.96,
+      10.07
+     ],
+     "alta": [
+      "trap",
+      6.96,
+      10.07,
+      29.15,
+      29.15
+     ]
+    }
+   },
+   "imc": {
+    "range": [
+     12.11,
+     54.08
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      12.11,
+      12.11,
+      17.61,
+      21.87
+     ],
+     "media": [
+      "tri",
+      17.61,
+      21.87,
+      27.45
+     ],
+     "alta": [
+      "trap",
+      21.87,
+      27.45,
+      54.08,
+      54.08
+     ]
+    }
+   },
+   "pressao_sistolica": {
+    "range": [
+     62.0,
+     231.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      62.0,
+      62.0,
+      109.0,
+      130.0
+     ],
+     "media": [
+      "tri",
+      109.0,
+      130.0,
+      165.0
+     ],
+     "alta": [
+      "trap",
+      130.0,
+      165.0,
+      231.0,
+      231.0
+     ]
+    }
+   },
+   "hipertensao": {
+    "range": [
+     0,
+     1
+    ],
+    "terms": {
+     "nao": [
+      "tri",
+      0,
+      0,
+      1
+     ],
+     "sim": [
+      "tri",
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "regras": [
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   }
+  ]
+ },
+ "2": {
+  "particoes": {
+   "idade": {
+    "range": [
+     21.0,
+     80.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      21.0,
+      21.0,
+      30.0,
+      45.0
+     ],
+     "media": [
+      "tri",
+      30.0,
+      45.0,
+      65.0
+     ],
+     "alta": [
+      "trap",
+      45.0,
+      65.0,
+      80.0,
+      80.0
+     ]
+    }
+   },
+   "glicose": {
+    "range": [
+     2.77,
+     33.46
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      2.77,
+      2.77,
+      5.32,
+      6.93
+     ],
+     "media": [
+      "tri",
+      5.32,
+      6.93,
+      10.15
+     ],
+     "alta": [
+      "trap",
+      6.93,
+      10.15,
+      33.46,
+      33.46
+     ]
+    }
+   },
+   "imc": {
+    "range": [
+     12.1,
+     54.08
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      12.1,
+      12.1,
+      17.65,
+      21.92
+     ],
+     "media": [
+      "tri",
+      17.65,
+      21.92,
+      27.42
+     ],
+     "alta": [
+      "trap",
+      21.92,
+      27.42,
+      54.08,
+      54.08
+     ]
+    }
+   },
+   "pressao_sistolica": {
+    "range": [
+     79.0,
+     226.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      79.0,
+      79.0,
+      108.0,
+      130.0
+     ],
+     "media": [
+      "tri",
+      108.0,
+      130.0,
+      166.0
+     ],
+     "alta": [
+      "trap",
+      130.0,
+      166.0,
+      226.0,
+      226.0
+     ]
+    }
+   },
+   "hipertensao": {
+    "range": [
+     0,
+     1
+    ],
+    "terms": {
+     "nao": [
+      "tri",
+      0,
+      0,
+      1
+     ],
+     "sim": [
+      "tri",
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "regras": [
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   }
+  ]
+ },
+ "3": {
+  "particoes": {
+   "idade": {
+    "range": [
+     21.0,
+     80.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      21.0,
+      21.0,
+      30.0,
+      45.0
+     ],
+     "media": [
+      "tri",
+      30.0,
+      45.0,
+      65.0
+     ],
+     "alta": [
+      "trap",
+      45.0,
+      65.0,
+      80.0,
+      80.0
+     ]
+    }
+   },
+   "glicose": {
+    "range": [
+     2.77,
+     33.46
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      2.77,
+      2.77,
+      5.34,
+      6.93
+     ],
+     "media": [
+      "tri",
+      5.34,
+      6.93,
+      10.05
+     ],
+     "alta": [
+      "trap",
+      6.93,
+      10.05,
+      33.46,
+      33.46
+     ]
+    }
+   },
+   "imc": {
+    "range": [
+     12.1,
+     48.44
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      12.1,
+      12.1,
+      17.6,
+      21.87
+     ],
+     "media": [
+      "tri",
+      17.6,
+      21.87,
+      27.3
+     ],
+     "alta": [
+      "trap",
+      21.87,
+      27.3,
+      48.44,
+      48.44
+     ]
+    }
+   },
+   "pressao_sistolica": {
+    "range": [
+     62.0,
+     231.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      62.0,
+      62.0,
+      109.0,
+      130.0
+     ],
+     "media": [
+      "tri",
+      109.0,
+      130.0,
+      166.0
+     ],
+     "alta": [
+      "trap",
+      130.0,
+      166.0,
+      231.0,
+      231.0
+     ]
+    }
+   },
+   "hipertensao": {
+    "range": [
+     0,
+     1
+    ],
+    "terms": {
+     "nao": [
+      "tri",
+      0,
+      0,
+      1
+     ],
+     "sim": [
+      "tri",
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "regras": [
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   }
+  ]
+ },
+ "4": {
+  "particoes": {
+   "idade": {
+    "range": [
+     21.0,
+     80.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      21.0,
+      21.0,
+      30.0,
+      45.0
+     ],
+     "media": [
+      "tri",
+      30.0,
+      45.0,
+      65.0
+     ],
+     "alta": [
+      "trap",
+      45.0,
+      65.0,
+      80.0,
+      80.0
+     ]
+    }
+   },
+   "glicose": {
+    "range": [
+     2.77,
+     33.46
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      2.77,
+      2.77,
+      5.35,
+      6.94
+     ],
+     "media": [
+      "tri",
+      5.35,
+      6.94,
+      10.09
+     ],
+     "alta": [
+      "trap",
+      6.94,
+      10.09,
+      33.46,
+      33.46
+     ]
+    }
+   },
+   "imc": {
+    "range": [
+     12.1,
+     54.08
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      12.1,
+      12.1,
+      17.65,
+      21.87
+     ],
+     "media": [
+      "tri",
+      17.65,
+      21.87,
+      27.37
+     ],
+     "alta": [
+      "trap",
+      21.87,
+      27.37,
+      54.08,
+      54.08
+     ]
+    }
+   },
+   "pressao_sistolica": {
+    "range": [
+     62.0,
+     231.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      62.0,
+      62.0,
+      107.0,
+      130.0
+     ],
+     "media": [
+      "tri",
+      107.0,
+      130.0,
+      166.0
+     ],
+     "alta": [
+      "trap",
+      130.0,
+      166.0,
+      231.0,
+      231.0
+     ]
+    }
+   },
+   "hipertensao": {
+    "range": [
+     0,
+     1
+    ],
+    "terms": {
+     "nao": [
+      "tri",
+      0,
+      0,
+      1
+     ],
+     "sim": [
+      "tri",
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "regras": [
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   }
+  ]
+ },
+ "5": {
+  "particoes": {
+   "idade": {
+    "range": [
+     21.0,
+     80.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      21.0,
+      21.0,
+      30.0,
+      45.0
+     ],
+     "media": [
+      "tri",
+      30.0,
+      45.0,
+      65.0
+     ],
+     "alta": [
+      "trap",
+      45.0,
+      65.0,
+      80.0,
+      80.0
+     ]
+    }
+   },
+   "glicose": {
+    "range": [
+     2.77,
+     33.46
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      2.77,
+      2.77,
+      5.31,
+      6.94
+     ],
+     "media": [
+      "tri",
+      5.31,
+      6.94,
+      10.09
+     ],
+     "alta": [
+      "trap",
+      6.94,
+      10.09,
+      33.46,
+      33.46
+     ]
+    }
+   },
+   "imc": {
+    "range": [
+     12.1,
+     54.08
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      12.1,
+      12.1,
+      17.72,
+      21.87
+     ],
+     "media": [
+      "tri",
+      17.72,
+      21.87,
+      27.43
+     ],
+     "alta": [
+      "trap",
+      21.87,
+      27.43,
+      54.08,
+      54.08
+     ]
+    }
+   },
+   "pressao_sistolica": {
+    "range": [
+     62.0,
+     231.0
+    ],
+    "terms": {
+     "baixa": [
+      "trap",
+      62.0,
+      62.0,
+      109.0,
+      130.0
+     ],
+     "media": [
+      "tri",
+      109.0,
+      130.0,
+      165.0
+     ],
+     "alta": [
+      "trap",
+      130.0,
+      165.0,
+      231.0,
+      231.0
+     ]
+    }
+   },
+   "hipertensao": {
+    "range": [
+     0,
+     1
+    ],
+    "terms": {
+     "nao": [
+      "tri",
+      0,
+      0,
+      1
+     ],
+     "sim": [
+      "tri",
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "regras": [
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "alta",
+     "imc": "baixa",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "alta",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "nao"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "media",
+     "glicose": "baixa",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "baixa",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "alta",
+     "pressao_sistolica": "media",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "baixa",
+     "glicose": "media",
+     "imc": "media",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "media",
+     "imc": "baixa",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "nao"
+   },
+   {
+    "if": {
+     "idade": "alta",
+     "glicose": "alta",
+     "imc": "alta",
+     "pressao_sistolica": "baixa",
+     "hipertensao": "sim"
+    },
+    "then": "sim"
+   }
+  ]
+ }
+}
