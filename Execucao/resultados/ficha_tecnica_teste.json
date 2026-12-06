@@ -1,0 +1,34 @@
+{
+ "modelos": {
+  "qwen": {
+   "id": "Qwen/Qwen3-8B",
+   "revisao": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "granite": {
+   "id": "ibm-granite/granite-4.1-8b",
+   "revisao": "1504002f650e656a0a3789d99574df12e3e94ed0"
+  }
+ },
+ "quantizacao": "4 bits (NF4)",
+ "temperatura": 0.7,
+ "top_p": 0.8,
+ "top_k": 20,
+ "max_tokens_one_shot": 1024,
+ "max_tokens_agente": 1536,
+ "repeticoes_one_shot": 1,
+ "repeticoes_agente": 1,
+ "agente": {
+  "max_iteracoes": 2,
+  "paciencia": 2,
+  "melhora_minima": 0.005,
+  "fracao_validacao": 0.25,
+  "exemplos_de_erro": 10
+ },
+ "folds": 5,
+ "semente_base": 42,
+ "modo_teste": true,
+ "transformers": "5.22.1",
+ "torch": "2.14.1+cu130",
+ "fuzzy_torch": "0.2.0",
+ "gpu": "Tesla T4"
+}

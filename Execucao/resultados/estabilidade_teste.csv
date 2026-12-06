@@ -1,0 +1,8 @@
+condicao,fold,desvio_f1_entre_repeticoes,jaccard_medio
+granite_llm1,1,,
+granite_llm2,1,,
+qwen_llm1,1,,
+qwen_llm2,1,,
+granite_agente,1,,
+qwen_agente,1,,
+qwen_agente_anonimo,1,,

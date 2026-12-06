@@ -1,0 +1,7 @@
+condicao,fold,repeticao,iteracao,valida,cont_json_ok,cont_n_geradas,cont_n_validas,cont_variavel_inexistente,cont_termo_inexistente,cont_consequente_invalido,cont_formato_invalido,cont_duplicadas,f1_feedback,f1_validacao,f1_teste,n_regras,tokens_entrada,tokens_saida
+qwen_agente,1,1,1,True,True,10,10,0,0,0,0,0,0.2187028657616893,0.20045558086560364,0.24145785876993167,10,687,356
+qwen_agente,1,1,2,True,True,12,12,0,0,0,0,0,0.2192,0.21103117505995203,0.2457831325301205,12,1775,610
+qwen_agente_anonimo,1,1,1,True,True,10,10,0,0,0,0,0,0.2120689655172414,0.23497267759562843,0.24742268041237114,10,633,253
+qwen_agente_anonimo,1,1,2,True,True,12,12,0,0,0,0,0,0.2120689655172414,0.23497267759562843,0.24742268041237114,12,1588,480
+granite_agente,1,1,1,True,True,6,6,0,0,0,0,0,0.2721598002496879,0.30039525691699603,0.32558139534883723,6,641,254
+granite_agente,1,1,2,True,True,12,12,0,0,0,0,0,0.39908256880733944,0.37410071942446044,0.4489795918367347,12,1496,627
