@@ -1,0 +1,25 @@
+{
+ "condicao": "llm2",
+ "fold": 3,
+ "repeticao": 1,
+ "semente": 11343,
+ "modelo_id": "ibm-granite/granite-4.1-8b",
+ "versao_modelo": "1504002f650e656a0a3789d99574df12e3e94ed0",
+ "temperatura": 0.7,
+ "top_p": 0.8,
+ "top_k": 20,
+ "segundos": 49.4,
+ "prompt": [
+  {
+   "role": "system",
+   "content": "Você é um especialista em endocrinologia e em sistemas de inferência fuzzy. Responda somente com JSON válido, sem nenhum texto antes ou depois."
+  },
+  {
+   "role": "user",
+   "content": "Tarefa: escrever uma base de regras fuzzy do tipo SE-ENTÃO para classificar se um paciente adulto tem diabetes.\n\nContexto: adultos de 21 a 80 anos avaliados por agentes comunitários de saúde em Bangladesh. A glicose foi medida com glicosímetro em horário aleatório (glicemia casual, não de jejum), em mmol/L.\n\nVariáveis de entrada e termos linguísticos permitidos:\n- idade (anos): baixa = pertinência total até 30, caindo a zero em 45; media = pico em 45, entre 30 e 65; alta = começa a subir em 45, pertinência total a partir de 65\n- glicose (mmol/L): baixa = pertinência total até 5.34, caindo a zero em 6.93; media = pico em 6.93, entre 5.34 e 10.05; alta = começa a subir em 6.93, pertinência total a partir de 10.05\n- imc (kg/m²): baixa = pertinência total até 17.6, caindo a zero em 21.87; media = pico em 21.87, entre 17.6 e 27.3; alta = começa a subir em 21.87, pertinência total a partir de 27.3\n- pressao_sistolica (mmHg): baixa = pertinência total até 109, caindo a zero em 130; media = pico em 130, entre 109 e 166; alta = começa a subir em 130, pertinência total a partir de 166\n- hipertensao: nao, sim (o paciente tem diagnóstico de hipertensão arterial?)\n\nVariável de saída: diabetes, com os termos nao e sim.\n\nEstatísticas do conjunto de treino (4198 pacientes, 6.5% diabéticos):\n- nao diabeticos (n = 3926): idade: média 45.5, mediana 45.0; glicose: média 7.3, mediana 6.8; imc: média 22.2, mediana 21.8; pressao_sistolica: média 133.2, mediana 129.0; hipertensao = sim em 8% dos pacientes\n- diabeticos (n = 272): idade: média 50.2, mediana 50.0; glicose: média 10.9, mediana 9.3; imc: média 23.8, mediana 22.8; pressao_sistolica: média 147.1, mediana 145.0; hipertensao = sim em 55% dos pacientes\n\nInstruções:\n1. Escreva de 6 a 12 regras, incluindo regras que concluem sim e regras que concluem nao.\n2. Cada regra pode usar de 1 a 5 variáveis de entrada, combinadas por E.\n3. Use somente as variáveis e os termos listados acima, escritos exatamente como aparecem.\n4. Não escreva duas regras com as mesmas condições e conclusões diferentes.\n5. Responda apenas com um JSON neste formato:\n{\"regras\": [{\"if\": {\"glicose\": \"alta\", \"hipertensao\": \"sim\"}, \"then\": \"sim\"}, {\"if\": {\"glicose\": \"baixa\"}, \"then\": \"nao\"}]}"
+  }
+ ],
+ "resposta": "```json\n{\n  \"rules\": [\n    {\n      \"if\": {\n        \"glicose\": \"alta\",\n        \"hipertensao\": \"sim\"\n      },\n      \"then\": \"sim\"\n    },\n    {\n      \"if\": {\n        \"glicose\": \"alta\",\n        \"imc\": \"alta\"\n      },\n      \"then\": \"sim\"\n    },\n    {\n      \"if\": {\n        \"idade\": \"alta\",\n        \"hipertensao\": \"sim\"\n      },\n      \"then\": \"sim\"\n    },\n    {\n      \"if\": {\n        \"glicose\": \"media\",\n        \"imc\": \"media\",\n        \"pressao_sistolica\": \"alta\"\n      },\n      \"then\": \"nao\"\n    },\n    {\n      \"if\": {\n        \"glicose\": \"media\",\n        \"hipertensao\": \"nao\",\n        \"idade\": \"media\"\n      },\n      \"then\": \"nao\"\n    },\n    {\n      \"if\": {\n        \"glicose\": \"baixa\",\n        \"imc\": \"baixa\",\n        \"pressao_sistolica\": \"baixa\"\n      },\n      \"then\": \"nao\"\n    },\n    {\n      \"if\": {\n        \"idade\": \"media\",\n        \"hipertensao\": \"nao\",\n        \"glicose\": \"baixa\"\n      },\n      \"then\": \"nao\"\n    },\n    {\n      \"if\": {\n        \"glicose\": \"alta\",\n        \"idade\": \"alta\"\n      },\n      \"then\": \"sim\"\n    },\n    {\n      \"if\": {\n        \"imc\": \"media\",\n        \"pressao_sistolica\": \"media\",\n        \"hipertensao\": \"nao\"\n      },\n      \"then\": \"nao\"\n    },\n    {\n      \"if\": {\n        \"glicose\": \"media\",\n        \"idade\": \"alta\",\n        \"hipertensao\": \"nao\"\n      },\n      \"then\": \"sim\"\n    },\n    {\n      \"if\": {\n        \"glicose\": \"baixa\",\n        \"imc\": \"baixa\",\n        \"pressao_sistolica\": \"media\"\n      },\n      \"then\": \"nao\"\n    }\n  ]\n}\n```",
+ "tokens_entrada": 852,
+ "tokens_saida": 488
+}
